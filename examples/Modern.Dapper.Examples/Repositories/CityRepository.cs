@@ -20,7 +20,7 @@ public class CityRepository : ModernDapperRepository<CityDboMapping, CityDbo, in
         await dbConnection.OpenAsync();
 
         const string columnsQuery = "id as Id, name as Name, country as Country, area as Area, population as Population";
-        const string query = $"SELECT {columnsQuery} FROM cities WHERE country like '%@Country%'";
+        const string query = $"SELECT {columnsQuery} FROM cities WHERE country LIKE '%' || @Country || '%'";
         
         var entities = await dbConnection.QueryAsync<CityDbo>(new CommandDefinition(query, new { Country = country }));
         return entities.ToList();
